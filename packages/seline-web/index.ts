@@ -37,6 +37,7 @@ type SelineUserData = Record<string, unknown>;
 const isBrowser = typeof window !== "undefined";
 
 let userData: SelineUserData = {};
+let lastUser: string | null = null;
 let referrer: string | null = null;
 let visitorId: string | null = null;
 
@@ -360,11 +361,18 @@ export function setUser(data: SelineUserData) {
 		return;
 	}
 
+	const fields = JSON.stringify(userData);
+	if (fields === lastUser) return;
+	lastUser = fields;
+
 	send(userEndpoint, { token: options.token, fields: userData }, false)
 		.then(() => {
 			if (visitorId && options.cookieOnIdentify) {
 				setCookie(STORAGE_KEY, visitorId);
 			}
 		})
-		.catch(console.error);
+		.catch((error) => {
+			lastUser = null;
+			console.error(error);
+		});
 }

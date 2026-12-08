@@ -1,7 +1,7 @@
 {
   "name": "@seline-analytics/web",
-  "version": "1.0.6",
-  "description": "",
+  "version": "1.0.7",
+  "description": "Seline analytics for the browser: cookieless pageviews, custom events and user identification.",
   "author": "",
   "license": "MIT",
   "repository": "getseline/seline-js",

@@ -1,5 +1,11 @@
 # @seline-analytics/web
 
+## 1.0.7
+
+### Patch Changes
+
+- Skip setUser requests when user data has not changed, and add a package description
+
 ## 1.0.6
 
 ### Patch Changes

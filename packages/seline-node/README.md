@@ -1,15 +1,8 @@
-<h1>Seline Node</h1>
-&nbsp;
-<div>
-  <a href="https://seline.com">
-    <img width="500" src="https://images.seline.com/seline-boxes.png" alt="Seline" />
-  </a>
-</div>
-&nbsp;
-<div>
-  <a href="https://seline.com"><strong>Seline</strong></a> is a cookieless, lightweight and independent analytics platform designed with privacy in mind. Get insights about your website and product usage without compromising user privacy.
-</div>
-&nbsp;
+# Seline Node
+
+<a href="https://seline.com"><img width="500" src="https://images.seline.com/seline-boxes.png" alt="Seline" /></a>
+
+[**Seline**](https://seline.com) is a cookieless, lightweight and independent analytics platform designed with privacy in mind. Get insights about your website and product usage without compromising user privacy.
 
 This is a NodeJS library of [Seline analytics](https://seline.com).
 
@@ -20,7 +13,7 @@ This is a NodeJS library of [Seline analytics](https://seline.com).
 Then create a tracking instance using your project token.
 
 ```
-import { Seline } from 'seline-node';
+import { Seline } from '@seline-analytics/node';
 
 const seline = Seline({
   token: 'PROJECT_TOKEN', // Token can be found at Settings - General.

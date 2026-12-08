@@ -69,6 +69,7 @@ export function Seline(options: SelineOptions): Seline {
 
   let visitorId = getCookie(STORAGE_KEY);
 	let userData: SelineUserData = {};
+	let lastUser: string | null = null;
 	let lastPage: string | null = null;
 	const referrerSent = sessionStorage.getItem("seline:referrer");
 	let referrer: string | null = referrerSent ? "" : document.referrer;
@@ -213,11 +214,19 @@ export function Seline(options: SelineOptions): Seline {
 
 	function setUser(data: SelineUserData) {
 		userData = { ...userData, ...data };
+
+		const fields = JSON.stringify(userData);
+		if (fields === lastUser) return;
+		lastUser = fields;
+
 		send(userEndpoint, { token, fields: userData }, false)
 			.then(() => {
 				if (visitorId && cookieOnIdentify) {
           setCookie(STORAGE_KEY, visitorId);
         }
+			})
+			.catch(() => {
+				lastUser = null;
 			});
 	}
 

@@ -1,7 +1,7 @@
 {
   "name": "@seline-analytics/node",
-  "version": "1.0.1",
-  "description": "",
+  "version": "1.1.0",
+  "description": "Seline analytics for Node.js: track events and identify users from your server.",
   "author": "",
   "license": "MIT",
   "repository": "getseline/seline-js",

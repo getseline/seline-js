@@ -1,15 +1,8 @@
-<h1>Seline Web</h1>
-&nbsp;
-<div>
-  <a href="https://seline.com">
-    <img width="500" src="https://images.seline.com/seline-boxes.png" alt="Seline" />
-  </a>
-</div>
-&nbsp;
-<div>
-  <a href="https://seline.com"><strong>Seline</strong></a> is a cookieless, lightweight and independent analytics platform designed with privacy in mind. Get insights about your website and product usage without compromising user privacy.
-</div>
-&nbsp;
+# Seline Web
+
+<a href="https://seline.com"><img width="500" src="https://images.seline.com/seline-boxes.png" alt="Seline" /></a>
+
+[**Seline**](https://seline.com) is a cookieless, lightweight and independent analytics platform designed with privacy in mind. Get insights about your website and product usage without compromising user privacy.
 
 This is Seline’s client-side JavaScript library.
 

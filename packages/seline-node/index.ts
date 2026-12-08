@@ -18,25 +18,32 @@ export function Seline(options: SelineOptions) {
 	const token = options.token;
 	const apiHost = options.apiHost ?? "https://api.seline.com";
 
-	function track(data: SelineCustomEvent): void {
-		send(`${apiHost}/s/e`, { token, visitorId: data.userId, ...data });
+	function track(data: SelineCustomEvent): Promise<void> {
+		return send(`${apiHost}/s/e`, { token, visitorId: data.userId, ...data });
 	}
 
-	function setUser(data: SelineUserData) {
-		send(`${apiHost}/s/su`, { token, ...data });
+	function setUser(data: SelineUserData): Promise<void> {
+		return send(`${apiHost}/s/su`, {
+			token,
+			visitorId: data.userId,
+			fields: { ...data.fields, userId: data.userId },
+		});
 	}
 
-	function send(url: string, data: Record<string, unknown>): void {
+	async function send(url: string, data: Record<string, unknown>) {
 		try {
-			fetch(url, {
+			const response = await fetch(url, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
 				},
 				body: JSON.stringify(data),
 			});
+			if (!response.ok) {
+				console.error(`Seline: ${url} responded with ${response.status}`);
+			}
 		} catch (error) {
-			console.error(error);
+			console.error("Seline:", error);
 		}
 	}
 

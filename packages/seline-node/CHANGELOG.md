@@ -1,5 +1,11 @@
 # @seline-analytics/node
 
+## 1.1.0
+
+### Minor Changes
+
+- Fix setUser being rejected with "No user ID", stop network errors from crashing the process, and return promises from track and setUser so they can be awaited in serverless functions
+
 ## 1.0.1
 
 ### Patch Changes
