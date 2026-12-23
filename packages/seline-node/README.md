@@ -26,14 +26,30 @@ const seline = Seline({
 
 Track custom events using **seline.track()**. You can pass event name and custom properties.
 
+To attach an event to a visitor, pass **either** `userId` **or** both `ip` and `userAgent`.
+
+With `userId`:
+
 ```
 seline.track({
-  userId: "unique-user-id", // userId is a required field
+  userId: "unique-user-id",
   name: "order: created",
   data: {
     delivery: 'DHL',
     total: 99.99,
   },
+});
+```
+
+`userId` can be your own user ID set with `setUser` or the visitor ID from `seline.getVisitorId()` in the browser. If no visitor matches it, the event is still recorded but isn't attached to a visitor and no visitor is created.
+
+With `ip` and `userAgent`, Seline finds the visitor or creates a new one. Send the visitor's values, not your server's, because they go through bot filtering:
+
+```
+seline.track({
+  name: "order: created",
+  ip: req.ip, // Express
+  userAgent: req.get("user-agent"),
 });
 ```
 

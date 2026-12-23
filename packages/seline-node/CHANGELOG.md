@@ -1,5 +1,11 @@
 # @seline-analytics/node
 
+## 1.2.0
+
+### Minor Changes
+
+- Allow track to identify the visitor by ip and userAgent instead of userId
+
 ## 1.1.0
 
 ### Minor Changes

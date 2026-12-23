@@ -3,8 +3,19 @@ export type SelineOptions = {
 	apiHost?: string | null;
 };
 
-type SelineCustomEvent = {
-	userId: string;
+type SelineVisitor =
+	| {
+			userId: string;
+			ip?: string | null;
+			userAgent?: string | null;
+	  }
+	| {
+			userId?: string;
+			ip: string | null | undefined;
+			userAgent: string | null | undefined;
+	  };
+
+type SelineCustomEvent = SelineVisitor & {
 	name: string;
 	data?: Record<string, unknown> | null;
 };
@@ -18,8 +29,15 @@ export function Seline(options: SelineOptions) {
 	const token = options.token;
 	const apiHost = options.apiHost ?? "https://api.seline.com";
 
-	function track(data: SelineCustomEvent): Promise<void> {
-		return send(`${apiHost}/s/e`, { token, visitorId: data.userId, ...data });
+	function track({ ip, userAgent, ...data }: SelineCustomEvent): Promise<void> {
+		const headers: Record<string, string> = {};
+		if (ip) headers["Seline-IP"] = ip;
+		if (userAgent) headers["Seline-User-Agent"] = userAgent;
+		return send(
+			`${apiHost}/s/e`,
+			{ token, visitorId: data.userId, ...data },
+			headers,
+		);
 	}
 
 	function setUser(data: SelineUserData): Promise<void> {
@@ -30,12 +48,17 @@ export function Seline(options: SelineOptions) {
 		});
 	}
 
-	async function send(url: string, data: Record<string, unknown>) {
+	async function send(
+		url: string,
+		data: Record<string, unknown>,
+		headers: Record<string, string> = {},
+	) {
 		try {
 			const response = await fetch(url, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
+					...headers,
 				},
 				body: JSON.stringify(data),
 			});
